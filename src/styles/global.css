@@ -43,66 +43,6 @@
     color: white;
   }
 
-  @font-face {
-    font-family: 'ChewieDEMO';
-    src: url('/fonts/ChewieDEMO-Regular.otf') format('opentype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'ChewieDEMO';
-    src: url('/fonts/ChewieDEMO-Bold.otf') format('opentype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'ChewieDEMO';
-    src: url('/fonts/ChewieDEMO-ExtraBold.otf') format('opentype');
-    font-weight: 800;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'ChewieDEMO';
-    src: url('/fonts/ChewieDEMO-Light.otf') format('opentype');
-    font-weight: 300;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'ChewieDEMO';
-    src: url('/fonts/ChewieDEMO-Medium.otf') format('opentype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'ChewieDEMO';
-    src: url('/fonts/ChewieDEMO-SemiBold.otf') format('opentype');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'ChewieDEMO';
-    src: url('/fonts/ChewieDEMO-Thin.otf') format('opentype');
-    font-weight: 100;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: 'BruskestDEMO';
-    src: url('/fonts/BruskestDEMO.otf') format('opentype');
-  }
 }
 
 @layer utilities {
@@ -172,7 +112,7 @@
 
 /*
   Site typography defaults win over older font-* utilities on headings/paragraphs.
-  Intentional exceptions: font-vietnam, font-bruskest (headings); font-castoro (paragraphs).
+  Intentional exceptions: font-vietnam (headings); font-castoro (paragraphs).
 */
 :is(h1, h2, h3, h4, h5, h6) {
   font-family: Castoro, Georgia, serif;
@@ -184,10 +124,6 @@ p {
 
 :is(h1, h2, h3, h4, h5, h6).font-vietnam {
   font-family: 'Be Vietnam Pro', Helvetica, Arial, sans-serif;
-}
-
-:is(h1, h2, h3, h4, h5, h6).font-bruskest {
-  font-family: BruskestDEMO, sans-serif;
 }
 
 p.font-castoro {

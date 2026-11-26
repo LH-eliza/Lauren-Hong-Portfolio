@@ -11,23 +11,17 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",
-    "@fontsource/libre-franklin": "^5.1.2",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "astro": "^5.2.5",
     "framer-motion": "^12.4.4",
-    "gsap": "^3.12.7",
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.475.0",
-    "mermaid": "^11.4.1",
-    "motion": "^12.4.2",
-    "next": "^15.1.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@astrojs/tailwind": "^6.0.0",
-    "@types/mermaid": "^9.1.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.1",
     "postcss-import": "^16.1.0",

@@ -12,9 +12,6 @@ module.exports = {
       fontFamily: {
         castoro: ['Castoro', 'Georgia', 'serif'],
         vietnam: ['"Be Vietnam Pro"', 'Helvetica', 'Arial', 'sans-serif'],
-        chewie: ['ChewieDEMO', 'sans-serif'],
-        bruskest: ['BruskestDEMO', 'sans-serif'],
-        libre: ['Libre Franklin', 'serif'],
       },
     },
   },
