@@ -16,7 +16,7 @@ interface WorkItem {
   tags: string[];
   category: Exclude<Category, 'All'>;
   external?: boolean;
-  status?: 'Shipped' | 'Concept';
+  status?: 'Shipped' | 'Concept' | 'Coming soon';
 }
 
 const filters: Category[] = ['All', 'Product Design', 'Leadership', 'Other'];
@@ -36,6 +36,14 @@ const works: WorkItem[] = [
     tags: ['Product Design', 'Design System', 'B2B Entreprise'],
     category: 'Product Design',
     status: 'Concept',
+  },
+  {
+    title: 'uOttaSuite — A CRM Built for Running Hackathons',
+    videoUrl: '/images/uOttaSuite/thumb.mp4',
+    link: '/uotta-suite',
+    tags: ['Product Design', 'Full-Stack', 'CRM', 'Capstone'],
+    category: 'Product Design',
+    status: 'Coming soon',
   },
   {
     title: 'Refreshing the Hackathon Application Experience',
