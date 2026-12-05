@@ -3,6 +3,7 @@ import PolaroidWithFish from './PolaroidWithFish';
 
 interface ExperienceItem {
   org: string;
+  url?: string;
   dates: string;
   role: string;
   description: string;
@@ -10,37 +11,57 @@ interface ExperienceItem {
 
 const technicalExperience: ExperienceItem[] = [
   {
+    org: '1Password',
+    url: 'https://1password.com',
+    dates: 'JAN 2027 —',
+    role: 'Incoming Developer',
+    description: 'Joining the team as a developer.',
+  },
+  {
+    org: 'Shared Services Canada',
+    url: 'https://www.canada.ca/en/shared-services.html',
+    dates: 'OCT 2026 — DEC 2026',
+    role: 'Technical Advisor',
+    description: 'Helping develop AI applications for the public sector.',
+  },
+  {
     org: 'Solace',
+    url: 'https://solace.com',
     dates: 'MAY 2026 — AUG 2026',
     role: 'Junior UX Designer Intern',
     description: 'Designing developer-facing experiences and helping shape clearer product workflows.',
   },
   {
     org: 'Giatec Scientific Inc.',
+    url: 'https://www.giatec.ca',
     dates: 'MAY 2025 — AUG 2025',
     role: 'Software Developer in Test Intern',
     description: 'Building quality into concrete sensor products — check out my case study under Work!',
   },
   {
     org: 'Motorola Solutions',
+    url: 'https://www.motorolasolutions.com',
     dates: 'SEPT 2024 — DEC 2024',
     role: 'DevOps Engineer Intern',
     description: 'Supporting infrastructure and delivery pipelines for production systems.',
   },
   {
     org: 'Solace',
+    url: 'https://solace.com',
     dates: 'JAN 2024 — APRIL 2024',
     role: 'Backend Developer Intern',
     description: 'Building backend services and tooling for event-driven platforms.',
   },
   {
     org: 'Shared Services Canada',
+    url: 'https://www.canada.ca/en/shared-services.html',
     dates: 'MAY 2023 — AUG 2023',
     role: 'Project Manager Intern',
     description: 'Coordinating project delivery and helping keep cross-team work on track.',
   },
   {
     org: 'Mozilla',
+    url: 'https://www.mozilla.org',
     dates: 'JAN 2021 — APRIL 2022',
     role: 'IT User Support Volunteer',
     description: 'Helping users get unstuck and supporting community-facing tech needs.',
@@ -50,6 +71,7 @@ const technicalExperience: ExperienceItem[] = [
 const leadership: ExperienceItem[] = [
   {
     org: 'uOttaHack',
+    url: 'https://uottahack.ca',
     dates: '2022 — 2026',
     role: 'Co-Director & Design Lead',
     description:
@@ -57,13 +79,13 @@ const leadership: ExperienceItem[] = [
   },
   {
     org: 'uOBionics',
-    dates: '2024 — PRESENT',
+    dates: '2024 — 2026',
     role: 'UI/UX Designer, Software Team Lead',
     description: 'Designing and leading software for accessibility-focused hardware-software work.',
   },
   {
     org: 'Women in Science and Engineering (WISE)',
-    dates: '2022 — PRESENT',
+    dates: '2022 — 2026',
     role: 'VP Development & Design',
     description: 'Growing outreach and design for community programs that support women in STEM.',
   },
@@ -91,7 +113,14 @@ const ExperienceTimelineItem = ({ item }: { item: ExperienceItem }) => (
 
     <div className="min-w-0 md:pl-10">
       <h3 className="font-vietnam font-semibold text-black text-sm sm:text-base leading-snug">
-        {item.role} <span className="text-black/40 font-normal">•</span> {item.org}
+        {item.role} <span className="text-black/40 font-normal">•</span>{' '}
+        {item.url ? (
+          <a href={item.url} target="_blank" rel="noopener noreferrer" className="link-animated">
+            {item.org}
+          </a>
+        ) : (
+          item.org
+        )}
       </h3>
       <p className="mt-2 font-vietnam text-sm text-black/55 leading-relaxed max-w-xl">
         {item.description}
@@ -146,7 +175,7 @@ const AboutMe: React.FC = () => {
 
           <ExperienceTimeline items={technicalExperience} />
 
-          <h3 className="font-castoro text-2xl sm:text-3xl text-black mt-20 md:mt-24 mb-10 md:mb-12">
+          <h3 className="font-castoro text-2xl sm:text-3xl text-black text-center mt-20 md:mt-24 mb-10 md:mb-12">
             Leadership &amp; community
           </h3>
 

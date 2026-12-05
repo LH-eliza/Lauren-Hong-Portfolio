@@ -5,6 +5,7 @@ module.exports = {
     extend: {
       colors: {
         accent: '#DE4343',
+        black: '#1d1d1b',
       },
       screens: {
         wide: '1440px',

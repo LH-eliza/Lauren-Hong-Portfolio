@@ -17,9 +17,6 @@ const TONES: Record<Tone, { label: string; bg: string; border: string }> = {
   concept: { label: 'Concept', bg: '#A8DAFF', border: '#73BDF2' },
 };
 
-const WHY_BG = '#D3BDFF';
-const WHY_BORDER = '#B497F0';
-
 const players = [
   'Giatec tools today',
   'Command Alkon COMMANDseries',
@@ -41,7 +38,6 @@ const playerNotes = [
 interface Row {
   label: string;
   cells: Cell[];
-  why: string;
 }
 
 const rows: Row[] = [
@@ -58,7 +54,6 @@ const rows: Row[] = [
       { tone: 'strong', text: 'Links mix design and batch records in one platform.' },
       { tone: 'concept', text: 'Mix design appears as the first layer of the pour timeline.' },
     ],
-    why: 'A quality manager cannot judge a mix without knowing how it behaved after it left the plant.',
   },
   {
     label: 'Delivery readings in the truck',
@@ -76,7 +71,6 @@ const rows: Row[] = [
       { tone: 'strong', text: 'Delivery and dispatch data, plus slump and strength deviation alerts.' },
       { tone: 'concept', text: 'Delivery readings sit on the same axis as the mix and the slab.' },
     ],
-    why: 'A dispatcher can only fix slump drift if they learn later whether it mattered. Today the story stops at the truck.',
   },
   {
     label: 'Strength and temperature in the slab',
@@ -91,7 +85,6 @@ const rows: Row[] = [
       { tone: 'strong', text: 'In-field quality results and in-place strength from SmartRock.' },
       { tone: 'concept', text: 'Strength curve shown against the target with a verdict first.' },
     ],
-    why: 'A site engineer strips forms based on strength. A late or unexplained curve costs schedule, not just paperwork.',
   },
   {
     label: 'One ticket or pour ID returns the whole story',
@@ -112,7 +105,6 @@ const rows: Row[] = [
       },
       { tone: 'concept', text: 'Type one ticket or pour ID and get mix, delivery and strength together.' },
     ],
-    why: 'A strength shortfall is a question about one pour. People ask it by ticket, so the tool should answer it by ticket.',
   },
   {
     label: 'Shared time axis with the source of every number',
@@ -130,7 +122,6 @@ const rows: Row[] = [
       },
       { tone: 'concept', text: 'One time axis. Every number names the product it came from.' },
     ],
-    why: 'Cause is a question of order. If drift came before the strength lag, suspect delivery. Seeing the source is what earns trust.',
   },
 ];
 
@@ -147,20 +138,13 @@ const CompetitorMatrix: React.FC = () => {
             {TONES[t].label}
           </span>
         ))}
-        <span
-          className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-vietnam text-gray-800"
-          style={{ background: WHY_BG, borderColor: WHY_BORDER }}
-        >
-          Why it matters
-        </span>
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-[rgb(229,229,229)] bg-[#F9F9F9]">
         <table className="min-w-[1500px] w-full border-separate border-spacing-3 text-left">
           <caption className="sr-only">
             Competitor research matrix. Rows are the capabilities a user needs to trace one pour.
-            Columns are the products and platforms compared, with a final column explaining why each
-            row matters.
+            Columns are the products and platforms compared.
           </caption>
           <thead>
             <tr>
@@ -173,11 +157,6 @@ const CompetitorMatrix: React.FC = () => {
                   </div>
                 </th>
               ))}
-              <th scope="col" className="w-52 align-bottom pb-1">
-                <div className="font-vietnam text-sm font-semibold text-gray-900">
-                  Why this row matters
-                </div>
-              </th>
             </tr>
           </thead>
           <tbody>
@@ -203,12 +182,6 @@ const CompetitorMatrix: React.FC = () => {
                     </div>
                   </td>
                 ))}
-                <td
-                  className="align-top rounded-md border p-3 shadow-sm"
-                  style={{ background: WHY_BG, borderColor: WHY_BORDER }}
-                >
-                  <div className="font-vietnam text-[13px] leading-snug text-gray-900">{row.why}</div>
-                </td>
               </tr>
             ))}
           </tbody>

@@ -73,19 +73,19 @@ const Header: React.FC<CaseStudyProps> = props => {
 
   return (
     <div className="w-full pb-10 md:pb-14">
-      <h1 className="mb-4 font-castoro text-[clamp(1.85rem,6.4vw,3rem)] font-medium text-[#5F5F5F] leading-tight normal-case">
+      <h1 className="mb-4 font-castoro text-[clamp(1.85rem,6.4vw,3rem)] font-medium text-[#1d1d1b] leading-tight normal-case">
         {title}
       </h1>
       {subtitle && (
-        <p className="text-base sm:text-lg text-gray-600 mb-8 font-vietnam max-w-3xl">{subtitle}</p>
+        <p className="text-base sm:text-lg text-[#1d1d1b] mb-8 font-vietnam max-w-3xl">{subtitle}</p>
       )}
 
       {metaItems.length > 0 && (
         <div className={`grid ${metaCols} gap-x-6 gap-y-5 sm:gap-x-8 sm:gap-y-6`}>
           {metaItems.map(item => (
             <div key={item.label} className="min-w-0">
-              <h3 className="text-sm text-[#5F5F5F] font-vietnam uppercase tracking-wide">{item.label}</h3>
-              <p className="font-vietnam text-[#5F5F5F] text-sm leading-relaxed break-words">{item.value}</p>
+              <h3 className="text-sm text-[#1d1d1b] font-vietnam uppercase tracking-wide">{item.label}</h3>
+              <p className="font-vietnam text-[#1d1d1b] text-sm leading-relaxed break-words">{item.value}</p>
             </div>
           ))}
         </div>

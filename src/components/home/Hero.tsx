@@ -34,7 +34,7 @@ const Hero: React.FC = () => {
                 href="https://www.canada.ca/en/shared-services/services/tools-to-equip-gc-workers/canchat.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-black/30 underline-offset-2 hover:text-accent hover:decoration-accent transition-colors"
+                className="link-animated font-semibold"
               >
                 @Shared Services Canada
               </a>
@@ -46,7 +46,7 @@ const Hero: React.FC = () => {
                 href="https://www.motorolasolutions.com/en_us/products/command-center-software/public-safety-software/ng9-1-1-call-management/vesta.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-black/30 underline-offset-2 hover:text-accent hover:decoration-accent transition-colors"
+                className="link-animated font-semibold"
               >
                 @Motorola Solutions
               </a>
@@ -55,7 +55,7 @@ const Hero: React.FC = () => {
                 href="https://solace.com/products/platform/cloud/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-black/30 underline-offset-2 hover:text-accent hover:decoration-accent transition-colors"
+                className="link-animated font-semibold"
               >
                 @Solace
               </a>

@@ -85,29 +85,14 @@ const Quote: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const ReasonCard: React.FC<{
-  eyebrow: string;
   title: string;
-  whatLabel?: string;
   what: string;
-  why?: string;
-}> = ({ eyebrow, title, whatLabel, what, why }) => (
+}> = ({ title, what }) => (
   <div className="rounded-2xl border border-[rgb(229,229,229)] bg-white p-5">
-    <p className="text-xs font-vietnam uppercase tracking-wider" style={{ color: GREEN }}>
-      {eyebrow}
-    </p>
-    <h3 className="mt-1 font-castoro text-xl leading-snug text-gray-900">{title}</h3>
+    <h3 className="font-castoro text-xl leading-snug text-gray-900">{title}</h3>
     <p className="mt-3 text-sm font-vietnam leading-relaxed text-gray-700">
-      {whatLabel && <span className="font-semibold text-gray-900">{whatLabel}. </span>}
       {what}
     </p>
-    {why && (
-      <p className="mt-3 rounded-lg bg-[#F2F9F1] px-3 py-2 text-sm font-vietnam leading-relaxed text-gray-700">
-        <span className="font-semibold" style={{ color: GREEN }}>
-          Why.{' '}
-        </span>
-        {why}
-      </p>
-    )}
   </div>
 );
 
@@ -228,8 +213,7 @@ const GiatecCaseStudy: React.FC = () => {
             <P>
               I started from needs, not features. For each role I asked which decision they are
               trying to make, what they have to do today to make it, and what goes wrong when they
-              cannot. The reason behind each need shaped the design more than the need itself, so
-              every card below pairs the two.
+              cannot.
             </P>
             <P>Three roles touch every pour, and each holds a different third of the answer.</P>
           </div>
@@ -237,25 +221,16 @@ const GiatecCaseStudy: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-10">
           <ReasonCard
-            eyebrow="Quality or mix-design manager"
             title="Did my mix perform as designed?"
-            whatLabel="Need"
             what="To know whether a mix performs as designed and whether it can be optimized, without chasing delivery and strength data from other tools."
-            why="Overdesigning a mix wastes cement and money, and underdesigning risks a strength shortfall. The manager can only tune the mix if the outcome comes back to the place where the mix lives."
           />
           <ReasonCard
-            eyebrow="Dispatcher or plant operator"
             title="Did every load arrive within spec?"
-            whatLabel="Need"
             what="To know whether each load arrived within spec, and what happened to the concrete after the truck left."
-            why="A rejected load is wasted material and a delayed pour. The dispatcher can only adjust the next load if they learn what the last one did, and today their view ends at the truck."
           />
           <ReasonCard
-            eyebrow="Site or project engineer"
             title="When can we strip the forms?"
-            whatLabel="Need"
             what="To know when the slab will reach strength, and when it will not, with the mix and delivery history that explains why."
-            why="Stripping early risks the structure and waiting too long costs schedule. A strength shortfall with no history behind it turns a technical question into a guess."
           />
         </div>
 
@@ -271,25 +246,16 @@ const GiatecCaseStudy: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-10">
           <ReasonCard
-            eyebrow="Shared need"
             title="A verdict before the evidence"
-            whatLabel="Need"
             what="To see at a glance whether a pour is on target before reading any detail."
-            why="People checking many pours need to know where to look first. Opening with raw curves makes them do the triage the tool should have done."
           />
           <ReasonCard
-            eyebrow="Shared need"
             title="Numbers they can trust"
-            whatLabel="Need"
             what="To know which product each number came from, and which copy to believe when two disagree."
-            why="If the source is hidden, a wrong guess sends the team to blame the wrong stage, and one bad experience teaches them to go back to the spreadsheet."
           />
           <ReasonCard
-            eyebrow="Shared need"
             title="Deep work stays in the product"
-            whatLabel="Need"
             what="To keep editing mix designs, routes and sensors in the tools built for it."
-            why="Each product is where the work already lives. A portal that tried to replace them would lose the people who depend on them, so it orients and then hands off."
           />
         </div>
 
@@ -332,9 +298,7 @@ const GiatecCaseStudy: React.FC = () => {
               Before designing anything I wanted to know whether this view already existed. I mapped
               four players against the five things a user has to do to trace one pour, using public
               product pages and press releases. The matrix is built from sticky notes in FigJam, and
-              the color of each note shows how well that player covers the row. The last column
-              states why the row matters to the person using it, because a gap only counts if it
-              hurts someone.
+              the color of each note shows how well that player covers the row.
             </P>
           </div>
         </div>
@@ -421,27 +385,22 @@ const GiatecCaseStudy: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
           <ReasonCard
-            eyebrow="Principle 1"
             title="Start from the pour, not the product"
             what="Search takes a ticket or pour ID and brings mix, delivery, and strength back together. The question people bring is about the pour. Product lines are how the company is organized."
           />
           <ReasonCard
-            eyebrow="Principle 2"
             title="One timeline"
             what="Design, delivery, and performance share a single time axis, so events line up without a spreadsheet. Cause shows up as order. Drift before a strength lag points at delivery. Drift after it does not."
           />
           <ReasonCard
-            eyebrow="Principle 3"
             title="Keep the source on the number"
             what="Every value names the product it came from. When two products disagree, the conflict stays visible so the reader can check it."
           />
           <ReasonCard
-            eyebrow="Principle 4"
             title="Status before the curves"
             what="A pour opens with a plain verdict, then the evidence under it. Someone scanning a list should know where to look before they read how the pour got there."
           />
           <ReasonCard
-            eyebrow="Principle 5"
             title="Hand off the deep work"
             what="Each card opens the product that owns the record. Mix edits, routes, and sensors stay in the tools built for them. The portal’s job is to orient."
           />

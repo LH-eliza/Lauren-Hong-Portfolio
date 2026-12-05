@@ -65,7 +65,7 @@ const Header = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`transition-opacity hover:opacity-60 ${
+                  className={`link-animated ${
                     isActive ? 'font-semibold' : 'font-normal'
                   }`}
                 >

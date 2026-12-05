@@ -288,3 +288,23 @@ p.font-castoro {
     color: #6b7280;
   }
 }
+
+/* Text links: no underline at rest. On hover the text turns red and a
+   red underline sweeps in from left to right */
+.link-animated {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  transition: color 0.3s ease,
+    background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-animated:hover,
+.link-animated:focus-visible {
+  color: var(--accent);
+  background-size: 100% 2px;
+}

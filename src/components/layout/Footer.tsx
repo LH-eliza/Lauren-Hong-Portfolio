@@ -19,7 +19,7 @@ const Footer = () => {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-accent transition-colors"
+              className="link-animated"
             >
               {social.label} ↗
             </a>
