@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PolaroidWithFish from './PolaroidWithFish';
 
 interface ExperienceItem {
@@ -104,34 +104,74 @@ const leadership: ExperienceItem[] = [
   },
 ];
 
+const getInitials = (org: string) =>
+  org
+    .replace(/\(.*?\)/g, '')
+    .split(/\s+/)
+    .filter(w => /^[A-Za-z]/.test(w) && !['and', 'in', 'of'].includes(w.toLowerCase()))
+    .slice(0, 2)
+    .map(w => w[0].toUpperCase())
+    .join('');
+
+const OrgLogo = ({ org, url }: { org: string; url?: string }) => {
+  const [failed, setFailed] = useState(false);
+  const domain = url ? new URL(url).hostname : null;
+
+  return (
+    <div
+      className="shrink-0 w-10 h-10 rounded-lg border border-[rgb(229,229,229)] bg-white flex items-center justify-center overflow-hidden"
+      aria-hidden="true"
+    >
+      {domain && !failed ? (
+        <img
+          src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
+          alt=""
+          width={24}
+          height={24}
+          loading="lazy"
+          className="w-6 h-6 object-contain"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="font-vietnam text-[11px] font-semibold text-black/50">
+          {getInitials(org)}
+        </span>
+      )}
+    </div>
+  );
+};
+
 const ExperienceTimelineItem = ({ item }: { item: ExperienceItem }) => (
   <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-4 md:gap-0 items-start">
-    <div className="md:pt-1 md:pr-8">
+    <div className="md:pt-1 md:pr-8 md:text-right">
       <p className="font-vietnam text-[11px] sm:text-xs uppercase tracking-[0.12em] text-black/45">
         {item.dates}
       </p>
     </div>
 
-    <div className="min-w-0 md:pl-10">
-      <h3 className="font-vietnam font-semibold text-black text-sm sm:text-base leading-snug">
-        {item.role} <span className="text-black/40 font-normal">•</span>{' '}
-        {item.url ? (
-          <a href={item.url} target="_blank" rel="noopener noreferrer" className="link-animated">
-            {item.org}
-          </a>
-        ) : (
-          item.org
-        )}
-      </h3>
-      <p className="mt-2 font-vietnam text-sm text-black/55 leading-relaxed max-w-xl">
-        {item.description}
-      </p>
+    <div className="min-w-0 md:pl-8 flex items-start gap-4">
+      <OrgLogo org={item.org} url={item.url} />
+      <div className="min-w-0">
+        <h3 className="font-vietnam font-semibold text-black text-sm sm:text-base leading-snug">
+          {item.role} <span className="text-black/40 font-normal">•</span>{' '}
+          {item.url ? (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="link-animated">
+              {item.org}
+            </a>
+          ) : (
+            item.org
+          )}
+        </h3>
+        <p className="mt-2 font-vietnam text-sm text-black/55 leading-relaxed max-w-xl">
+          {item.description}
+        </p>
+      </div>
     </div>
   </div>
 );
 
 const ExperienceTimeline = ({ items }: { items: ExperienceItem[] }) => (
-  <div className="relative">
+  <div className="relative max-w-[720px] mx-auto">
     <div className="hidden md:block absolute top-0 bottom-0 left-[150px] w-px bg-[rgb(220,220,220)]" />
     <div className="space-y-12 md:space-y-14">
       {items.map(item => (
