@@ -16,6 +16,8 @@ interface WorkItem {
   tags: string[];
   category: Exclude<Category, 'All'>;
   external?: boolean;
+  cursorLabel?: string;
+  cursorColor?: string;
   status?: 'Shipped' | 'Concept' | 'Coming soon';
 }
 
@@ -41,6 +43,8 @@ const works: WorkItem[] = [
     title: 'uOttaSuite — A CRM Built for Running Hackathons',
     videoUrl: '/images/uOttaSuite/thumb.mp4',
     link: '/uotta-suite',
+    cursorLabel: 'Coming Soon',
+    cursorColor: '#E87F7F',
     tags: ['Product Design', 'Full-Stack', 'CRM', 'Capstone'],
     category: 'Product Design',
     status: 'Coming soon',
@@ -70,6 +74,7 @@ const works: WorkItem[] = [
     tags: ['Illustration'],
     category: 'Other',
     external: true,
+    cursorLabel: 'Illustration',
   },
   {
     title: 'MOVE STUDIO — Dance Class Booking Site',
@@ -79,6 +84,7 @@ const works: WorkItem[] = [
     tags: ['School', 'Web'],
     category: 'Other',
     external: true,
+    cursorLabel: 'Crafted in Code',
   },
   {
     title: 'InnovArt — Design Resources for Designers',
@@ -88,6 +94,7 @@ const works: WorkItem[] = [
     tags: ['School', 'Web'],
     category: 'Other',
     external: true,
+    cursorLabel: 'Crafted in Code',
   },
   {
     title: 'uOttaHack 7',
@@ -96,6 +103,7 @@ const works: WorkItem[] = [
     tags: ['Leadership', 'Branding'],
     category: 'Leadership',
     external: true,
+    cursorLabel: 'Design & Dev',
   },
   {
     title: 'uOttaHack 6',
@@ -104,6 +112,7 @@ const works: WorkItem[] = [
     tags: ['Leadership', 'Branding'],
     category: 'Leadership',
     external: true,
+    cursorLabel: 'Design & Dev',
   },
   {
     title: 'uOttaHack 5',
@@ -112,6 +121,7 @@ const works: WorkItem[] = [
     tags: ['Leadership', 'Branding'],
     category: 'Leadership',
     external: true,
+    cursorLabel: 'Design & Dev',
   },
 ];
 
@@ -181,24 +191,26 @@ const VideoThumb = ({ src, poster, title }: { src: string; poster?: string; titl
   }, [src]);
 
   return (
-    <video
-      ref={videoRef}
-      src={src}
-      poster={poster}
-      muted
-      autoPlay
-      playsInline
-      loop
-      preload="auto"
-      aria-label={title}
-      className="w-full h-auto block pointer-events-none transition-transform duration-500 ease-in group-hover:scale-[1.02]"
-    />
+    <div className="relative w-full aspect-video bg-[#E8E8E8] overflow-hidden">
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        muted
+        autoPlay
+        playsInline
+        loop
+        preload="auto"
+        aria-label={title}
+        className="absolute inset-0 w-full h-full object-cover block pointer-events-none transition-transform duration-500 ease-in group-hover:scale-[1.02]"
+      />
+    </div>
   );
 };
 
 const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
   const isCaseStudy = item.category === 'Product Design' && !item.external;
-  const showTitle = isCaseStudy || Boolean(item.lottieUrl);
+  const showTitle = isCaseStudy;
 
   return (
     <motion.a
@@ -207,12 +219,14 @@ const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
       target={item.external ? '_blank' : undefined}
       rel={item.external ? 'noopener noreferrer' : undefined}
       data-cursor={isCaseStudy ? 'case-study' : undefined}
+      data-cursor-label={item.cursorLabel}
+      data-cursor-color={item.cursorColor}
       layout
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.55, ease: easeIn, delay: index * 0.05 }}
-      className="break-inside-avoid block group relative overflow-hidden rounded-[10px] bg-[#E8E8E8] border border-[rgb(229,229,229)]"
+      className="break-inside-avoid flex flex-col group relative overflow-hidden rounded-[10px] bg-[#E8E8E8] border border-[rgb(229,229,229)]"
       onMouseEnter={e => {
         const video = e.currentTarget.querySelector('video');
         if (!video) return;
@@ -256,7 +270,7 @@ const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
       </div>
 
       {showTitle && (
-        <div className="bg-white px-4 py-3.5">
+        <div className="bg-white px-4 py-3.5 flex-1">
           <h3 className="font-vietnam text-sm text-black leading-snug">{item.title}</h3>
         </div>
       )}

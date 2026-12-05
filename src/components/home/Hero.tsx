@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
             className="mt-8 md:mt-10 space-y-1 font-vietnam text-sm sm:text-base text-black/80 leading-relaxed"
           >
             <p>
-              AI Technical Advisor{' '}
+              Technical Advisor{' '}
               <a
                 href="https://www.canada.ca/en/shared-services/services/tools-to-equip-gc-workers/canchat.html"
                 target="_blank"
