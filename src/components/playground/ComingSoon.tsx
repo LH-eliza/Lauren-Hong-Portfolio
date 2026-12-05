@@ -14,7 +14,17 @@ const clamp = (value: number, min: number, max: number) =>
 
 const randomIn = (min: number, max: number) => min + Math.random() * (max - min);
 
-const ComingSoon: React.FC = () => {
+interface ComingSoonProps {
+  eyebrow?: string;
+  message?: string;
+  action?: { label: string; href: string };
+}
+
+const ComingSoon: React.FC<ComingSoonProps> = ({
+  eyebrow = 'Playground',
+  message = 'Experiments are swimming over. Meanwhile, try to catch the fish.',
+  action,
+}) => {
   const arenaRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<Point>({ x: 80, y: 120 });
   const [facing, setFacing] = useState<1 | -1>(1);
@@ -159,13 +169,13 @@ const ComingSoon: React.FC = () => {
     <section className="relative w-full min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center overflow-hidden">
       <div className="relative z-10 text-center px-6 pointer-events-none">
         <p className="font-vietnam text-xs uppercase tracking-[0.18em] text-black/45 mb-4">
-          Playground
+          {eyebrow}
         </p>
         <h1 className="font-castoro text-[36px] sm:text-[48px] text-black leading-tight">
           Coming soon
         </h1>
         <p className="mt-4 font-vietnam text-sm sm:text-base text-black/60 max-w-md mx-auto">
-          Experiments are swimming over. Meanwhile, try to catch the fish.
+          {message}
         </p>
         <p className="mt-3 font-vietnam text-xs text-black/40">
           {catches === 0 ? '0 catches' : `${catches} catch${catches === 1 ? '' : 'es'}`}

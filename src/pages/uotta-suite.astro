@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ToastWalker from '../components/mascot/ToastWalker';
+---
+
+<Layout title="uOttaSuite — Coming Soon · Lauren Hong">
+  <div class="w-full bg-white">
+    <div class="w-full mx-auto px-6 md:px-10 lg:px-[140px]">
+      <section class="w-full min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center">
+        <div class="text-center">
+          <p class="font-vietnam text-xs uppercase tracking-[0.18em] text-black/45 mb-4">
+            Case study
+          </p>
+          <h1 class="font-castoro text-[36px] sm:text-[48px] text-black leading-tight">
+            Coming soon
+          </h1>
+          <p class="mt-4 font-vietnam text-sm sm:text-base text-black/60 max-w-md mx-auto">
+            The uOttaSuite write-up is on its way. Meanwhile, try the live app, or say hi to the
+            toast.
+          </p>
+          <a
+            href="https://uottasuite.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-block font-vietnam text-sm text-black link-animated"
+          >
+            Try uOttaSuite →
+          </a>
+        </div>
+        <div class="w-full max-w-3xl">
+          <ToastWalker client:load />
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
