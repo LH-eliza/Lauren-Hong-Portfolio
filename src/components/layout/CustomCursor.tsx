@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 
-type CursorMode = 'default' | 'hover' | 'case-study' | 'sticker' | 'sticker-drag' | 'duck';
+type CursorMode = 'default' | 'hover' | 'case-study' | 'label' | 'sticker' | 'sticker-drag' | 'duck';
 
 const DuckCursor = () => (
   <img
@@ -53,6 +53,8 @@ const CustomCursor: React.FC = () => {
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [visible, setVisible] = useState(false);
   const [mode, setMode] = useState<CursorMode>('default');
+  const [label, setLabel] = useState('');
+  const [labelColor, setLabelColor] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -67,6 +69,14 @@ const CustomCursor: React.FC = () => {
       const sticker = target?.closest('[data-cursor="sticker"]') as HTMLElement | null;
       if (sticker) {
         setMode(sticker.dataset.dragging === 'true' ? 'sticker-drag' : 'sticker');
+        return;
+      }
+
+      const labelled = target?.closest('[data-cursor-label]') as HTMLElement | null;
+      if (labelled) {
+        setLabel(labelled.dataset.cursorLabel || '');
+        setLabelColor(labelled.dataset.cursorColor);
+        setMode('label');
         return;
       }
 
@@ -98,7 +108,14 @@ const CustomCursor: React.FC = () => {
         transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
       }}
     >
-      {mode === 'case-study' ? (
+      {mode === 'label' ? (
+        <div
+          className="bg-accent text-white text-xs font-vietnam font-medium tracking-wide uppercase whitespace-nowrap rounded-full px-4 py-2 shadow-sm"
+          style={{ transform: 'translate(-50%, -50%)', backgroundColor: labelColor }}
+        >
+          {label}
+        </div>
+      ) : mode === 'case-study' ? (
         <div
           className="bg-accent text-white text-xs font-vietnam font-medium tracking-wide uppercase whitespace-nowrap rounded-full px-4 py-2 shadow-sm"
           style={{ transform: 'translate(-50%, -50%)' }}
