@@ -29,27 +29,29 @@ const technicalExperience: ExperienceItem[] = [
     url: 'https://solace.com',
     dates: 'MAY 2026 — AUG 2026',
     role: 'Junior UX Designer Intern',
-    description: 'Designing developer-facing experiences and helping shape clearer product workflows.',
+    description:
+      'Designing developer-facing experiences and helping shape clearer product workflows.',
   },
   {
     org: 'Giatec Scientific Inc.',
     url: 'https://www.giatec.ca',
     dates: 'MAY 2025 — AUG 2025',
-    role: 'Software Developer in Test Intern',
-    description: 'Building quality into concrete sensor products — check out my case study under Work!',
+    role: 'Software Developer Intern',
+    description:
+      'Building quality into concrete sensor products — check out my case study under Work!',
   },
   {
     org: 'Motorola Solutions',
     url: 'https://www.motorolasolutions.com',
     dates: 'SEPT 2024 — DEC 2024',
-    role: 'DevOps Engineer Intern',
+    role: 'Software Engineer Intern',
     description: 'Supporting infrastructure and delivery pipelines for production systems.',
   },
   {
     org: 'Solace',
     url: 'https://solace.com',
     dates: 'JAN 2024 — APRIL 2024',
-    role: 'Backend Developer Intern',
+    role: 'Software Developer Intern',
     description: 'Building backend services and tooling for event-driven platforms.',
   },
   {
@@ -74,8 +76,7 @@ const leadership: ExperienceItem[] = [
     url: 'https://uottahack.ca',
     dates: '2022 — 2026',
     role: 'Co-Director & Design Lead',
-    description:
-      'Led branding, marketing, and event coordination across multiple hackathon years.',
+    description: 'Led branding, marketing, and event coordination across multiple hackathon years.',
   },
   {
     org: 'uOBionics',
@@ -90,16 +91,16 @@ const leadership: ExperienceItem[] = [
     description: 'Growing outreach and design for community programs that support women in STEM.',
   },
   {
-    org: 'Asian Passion Project',
-    dates: '2021 — 2022',
-    role: 'TOEFL Tutor',
-    description: 'Supporting students preparing for English proficiency exams.',
-  },
-  {
     org: 'Felt Initiative',
     dates: '2022 — 2023',
     role: 'English Second Language Tutor',
     description: 'Tutoring ESL learners with a focus on confidence and clarity.',
+  },
+  {
+    org: 'Asian Passion Project',
+    dates: '2021 — 2022',
+    role: 'TOEFL Tutor',
+    description: 'Supporting students preparing for English proficiency exams.',
   },
 ];
 
