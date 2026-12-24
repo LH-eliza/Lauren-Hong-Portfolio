@@ -18,6 +18,12 @@ const technicalExperience: ExperienceItem[] = [
     description: 'Joining the team as a developer.',
   },
   {
+    org: 'Independent',
+    dates: 'AUG 2025 — PRESENT',
+    role: 'Designer and Engineer',
+    description: 'Building and designing for small businesses across Canada.',
+  },
+  {
     org: 'Shared Services Canada',
     url: 'https://www.canada.ca/en/shared-services.html',
     dates: 'OCT 2026 — DEC 2026',

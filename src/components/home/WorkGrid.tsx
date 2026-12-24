@@ -8,6 +8,8 @@ type Category = 'All' | 'Product Design' | 'Leadership' | 'Other';
 
 interface WorkItem {
   title: string;
+  name?: string;
+  year?: number;
   imageUrl?: string;
   videoUrl?: string;
   lottieUrl?: string;
@@ -32,6 +34,8 @@ const categoryOrder: Record<Exclude<Category, 'All'>, number> = {
 const works: WorkItem[] = [
   {
     title: 'Giatec Ecosystem Portal — A connected view of all main products',
+    name: 'Giatec Ecosystem Portal',
+    year: 2025,
     videoUrl: '/images/Giatec/thumb.mp4',
     imageUrl: '/images/Giatec/thumb.jpg',
     link: '/giatec',
@@ -41,6 +45,7 @@ const works: WorkItem[] = [
   },
   {
     title: 'uOttaSuite — A CRM Built for Running Hackathons',
+    name: 'uOttaSuite',
     videoUrl: '/images/uOttaSuite/thumb.mp4',
     link: '/uotta-suite',
     cursorLabel: 'Coming Soon',
@@ -51,6 +56,8 @@ const works: WorkItem[] = [
   },
   {
     title: 'Refreshing the Hackathon Application Experience',
+    name: 'Hackathon Applications',
+    year: 2025,
     videoUrl: '/images/Application/thumb.mp4',
     imageUrl: '/images/Application/app.png',
     link: '/uotta-app',
@@ -60,6 +67,8 @@ const works: WorkItem[] = [
   },
   {
     title: 'Making Life More Accessible Through Software-Hardware Interaction',
+    name: 'Bionics',
+    year: 2025,
     videoUrl: '/images/Bionics/thumb.mp4',
     imageUrl: '/images/Bionics/bionics.svg',
     link: '/bionics',
@@ -211,6 +220,7 @@ const VideoThumb = ({ src, poster, title }: { src: string; poster?: string; titl
 const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
   const isCaseStudy = item.category === 'Product Design' && !item.external;
   const showTitle = isCaseStudy;
+  const meta = [item.status, item.year].filter(Boolean).join(' ');
 
   return (
     <motion.a
@@ -218,15 +228,12 @@ const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
       href={item.link}
       target={item.external ? '_blank' : undefined}
       rel={item.external ? 'noopener noreferrer' : undefined}
-      data-cursor={isCaseStudy ? 'case-study' : undefined}
-      data-cursor-label={item.cursorLabel}
-      data-cursor-color={item.cursorColor}
       layout
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.55, ease: easeIn, delay: index * 0.05 }}
-      className="break-inside-avoid flex flex-col group relative overflow-hidden rounded-[10px] bg-[#E8E8E8] border border-[rgb(229,229,229)]"
+      className="break-inside-avoid flex flex-col gap-2.5 group relative"
       onMouseEnter={e => {
         const video = e.currentTarget.querySelector('video');
         if (!video) return;
@@ -235,7 +242,12 @@ const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
         video.play().catch(() => {});
       }}
     >
-      <div className="relative w-full overflow-hidden">
+      <div
+        className="relative w-full overflow-hidden border border-black/10"
+        data-cursor={isCaseStudy ? 'case-study' : undefined}
+        data-cursor-label={item.cursorLabel}
+        data-cursor-color={item.cursorColor}
+      >
         {item.videoUrl ? (
           <VideoThumb src={item.videoUrl} poster={item.imageUrl} title={item.title} />
         ) : item.imageUrl ? (
@@ -248,12 +260,6 @@ const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
         ) : item.lottieUrl ? (
           <LottieThumb url={item.lottieUrl} title={item.title} gradientClass={item.gradientClass} />
         ) : null}
-
-        {isCaseStudy && item.status && (
-          <span className="absolute top-3 right-3 z-10 font-vietnam text-[11px] uppercase tracking-[0.14em] text-black/55 bg-white/70 backdrop-blur-sm px-2.5 py-1 rounded-md">
-            {item.status}
-          </span>
-        )}
 
         {item.tags.length > 0 && (
           <div className="absolute bottom-3 left-3 flex flex-wrap gap-2 opacity-0 translate-y-1 transition-all duration-300 ease-in group-hover:opacity-100 group-hover:translate-y-0">
@@ -270,8 +276,16 @@ const WorkCard = ({ item, index }: { item: WorkItem; index: number }) => {
       </div>
 
       {showTitle && (
-        <div className="bg-white px-4 py-3.5 flex-1">
-          <h3 className="font-vietnam text-sm text-black leading-snug">{item.title}</h3>
+        <div className="flex flex-wrap items-baseline gap-x-1.5 font-vietnam text-[15px] leading-snug">
+          <h3 className="font-vietnam text-black">{item.name ?? item.title}</h3>
+          {meta && (
+            <>
+              <span aria-hidden="true" className="text-black/25">
+                /
+              </span>
+              <span className="text-black/60">{meta}</span>
+            </>
+          )}
         </div>
       )}
     </motion.a>
@@ -324,7 +338,7 @@ const WorkGrid: React.FC = () => {
 
       <div className="space-y-5 md:space-y-6">
         {caseStudies.length > 0 && (
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-10">
             <AnimatePresence mode="popLayout">
               {caseStudies.map((item, index) => (
                 <WorkCard key={item.title} item={item} index={index} />

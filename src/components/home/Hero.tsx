@@ -3,12 +3,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import DuckPlant from './DuckPlant';
+import { DesignerWord, EngineeringWord } from './TitleWords';
 
 const easeIn = [0.42, 0, 1, 1] as const;
 
 const Hero: React.FC = () => {
   return (
-    <section className="w-full pt-[90px] pb-10 md:pb-14 overflow-hidden">
+    <section className="-mx-3 px-3 pt-8 pb-10 md:pb-14 overflow-hidden">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 lg:gap-12 xl:gap-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -17,9 +18,9 @@ const Hero: React.FC = () => {
           className="max-w-3xl min-w-0 flex-1"
         >
           <h1 className="font-castoro text-[48px] leading-[1.25] text-black tracking-tight">
-            I&apos;m Lauren, a designer
+            I&apos;m Lauren, a <DesignerWord />
             <br />
-            built on <em className="italic font-castoro">engineering</em>
+            built on <EngineeringWord />
           </h1>
 
           <motion.div
@@ -49,6 +50,15 @@ const Hero: React.FC = () => {
                 className="link-animated font-semibold"
               >
                 @Motorola Solutions
+              </a>{' '}
+              and{' '}
+              <a
+                href="https://www.giatecscientific.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-animated font-semibold"
+              >
+                @Giatec Scientific
               </a>
               , designed{' '}
               <a

@@ -1,20 +1,9 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 
-type CursorMode = 'default' | 'hover' | 'case-study' | 'label' | 'sticker' | 'sticker-drag' | 'duck';
-
-const DuckCursor = () => (
-  <img
-    src="/images/cursors/tomato-cursor.png"
-    alt=""
-    aria-hidden
-    width={40}
-    height={40}
-    draggable={false}
-    style={{ transform: 'translate(-16px, -16px)', imageRendering: 'pixelated' }}
-  />
-);
+type CursorMode = 'default' | 'hover' | 'case-study' | 'label' | 'sticker' | 'sticker-drag' | 'hidden';
 
 const HandCursor = ({ grabbing }: { grabbing?: boolean }) => (
   <svg
@@ -85,20 +74,28 @@ const CustomCursor: React.FC = () => {
         return;
       }
 
-      if (target?.closest('[data-cursor="duck"]')) {
-        setMode('duck');
-        return;
-      }
-
       const interactive = target?.closest('a, button, [role="button"], input, textarea, select');
       setMode(interactive ? 'hover' : 'default');
     };
 
+    // Mouse moves inside an iframe don't reach this page, so hide the dot
+    // instead of leaving it stuck at the frame's edge.
+    const over = (e: MouseEvent) => {
+      if (e.target instanceof HTMLIFrameElement) setMode('hidden');
+    };
+
     window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
+    window.addEventListener('mouseover', over);
+    return () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseover', over);
+    };
   }, []);
 
-  if (!visible) return null;
+  if (!visible || mode === 'hidden') return null;
+
+  const text = mode === 'case-study' ? 'Read Case Study' : mode === 'label' ? label : '';
+  const size = mode === 'hover' ? 28 : 14;
 
   return (
     <div
@@ -108,35 +105,32 @@ const CustomCursor: React.FC = () => {
         transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
       }}
     >
-      {mode === 'label' ? (
-        <div
-          className="bg-accent text-white text-xs font-vietnam font-medium tracking-wide uppercase whitespace-nowrap rounded-full px-4 py-2 shadow-sm"
-          style={{ transform: 'translate(-50%, -50%)', backgroundColor: labelColor }}
-        >
-          {label}
-        </div>
-      ) : mode === 'case-study' ? (
-        <div
-          className="bg-accent text-white text-xs font-vietnam font-medium tracking-wide uppercase whitespace-nowrap rounded-full px-4 py-2 shadow-sm"
-          style={{ transform: 'translate(-50%, -50%)' }}
-        >
-          Read Case Study
-        </div>
-      ) : mode === 'sticker' || mode === 'sticker-drag' ? (
+      {mode === 'sticker' || mode === 'sticker-drag' ? (
         <HandCursor grabbing={mode === 'sticker-drag'} />
-      ) : mode === 'duck' ? (
-        <DuckCursor />
       ) : (
-        <div
-          className="rounded-full bg-accent transition-[width,height,margin,opacity] duration-200 ease-in"
-          style={{
-            width: mode === 'hover' ? 28 : 14,
-            height: mode === 'hover' ? 28 : 14,
-            marginLeft: mode === 'hover' ? -14 : -7,
-            marginTop: mode === 'hover' ? -14 : -7,
+        // One element for the circle and the pill, so it opens from one into the other.
+        <motion.div
+          className="flex items-center justify-center overflow-hidden rounded-full bg-accent shadow-sm"
+          style={{ x: '-50%', y: '-50%', backgroundColor: mode === 'label' ? labelColor : undefined }}
+          initial={false}
+          animate={{
+            width: text ? 'auto' : size,
+            height: text ? 32 : size,
             opacity: mode === 'hover' ? 0.85 : 1,
           }}
-        />
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+        >
+          {text && (
+            <motion.span
+              className="whitespace-nowrap px-4 font-vietnam text-xs font-medium uppercase tracking-wide text-white"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.2, delay: 0.08 }}
+            >
+              {text}
+            </motion.span>
+          )}
+        </motion.div>
       )}
     </div>
   );

@@ -16,6 +16,18 @@
     font-family: 'Be Vietnam Pro', Helvetica, Arial, sans-serif;
   }
 
+  /* Faint FigJam-style dot grid over off-white. Adjust the dot's alpha to change strength. */
+  body,
+  .bg-dots {
+    background-image:
+      radial-gradient(circle, rgba(29, 29, 27, 0.06) 1px, transparent 1.5px),
+      linear-gradient(#f7f7f7, #f7f7f7);
+    background-size:
+      20px 20px,
+      auto;
+    background-attachment: fixed;
+  }
+
   h1,
   h2,
   h3,

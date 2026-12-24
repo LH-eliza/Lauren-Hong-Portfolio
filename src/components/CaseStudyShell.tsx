@@ -14,7 +14,7 @@ const CaseStudyShell: React.FC<CaseStudyShellProps> = ({
   accentColor = '#EA6C3A',
 }) => {
   return (
-    <div className="w-full bg-white">
+    <div className="w-full">
       <div className="mx-auto w-full px-4 sm:px-6 md:px-10 lg:px-[140px]">
         <div className="flex w-full min-w-0 flex-col wide:flex-row wide:items-start wide:gap-12">
           <TableOfContents accentColor={accentColor} />
