@@ -4,7 +4,7 @@ import React from 'react';
 
 const DuckPlant: React.FC = () => {
   return (
-    <div className="w-full max-w-full overflow-hidden" data-cursor="duck">
+    <div className="w-full max-w-full overflow-hidden">
       <iframe
         src="/animations/duck-plant.html"
         title="Duck watering a potted plant"

@@ -121,7 +121,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
         <nav
           data-mobile-toc
           aria-label="Contents"
-          className="sticky top-20 z-40 -mx-4 border-b border-[rgb(229,229,229)] bg-white/95 backdrop-blur-sm wide:hidden sm:-mx-6 md:-mx-10 lg:-mx-[140px]"
+          className="sticky top-20 z-40 -mx-4 border-b border-[rgb(229,229,229)] bg-white bg-dots wide:hidden sm:-mx-6 md:-mx-10 lg:-mx-[140px]"
         >
           <div
             ref={mobileScrollRef}
@@ -159,7 +159,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({
 
       {/* Desktop left rail */}
       <aside
-        className={`hidden wide:flex flex-col shrink-0 sticky top-20 h-[calc(100vh-5rem)] border-r border-[rgb(229,229,229)] bg-white transition-[width] duration-300 z-30 ${
+        className={`hidden wide:flex flex-col shrink-0 sticky top-20 h-[calc(100vh-5rem)] border-r border-[rgb(229,229,229)] bg-white bg-dots transition-[width] duration-300 z-30 ${
           isCollapsed ? 'w-14' : 'w-60'
         } ${className}`}
       >

@@ -21,7 +21,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white z-50">
+    <header className="fixed top-0 left-0 right-0 bg-white bg-dots z-50">
       <div className="w-full mx-auto px-6 md:px-10 lg:px-[140px]">
         <nav className="flex justify-between items-center h-20">
           <a href="/" className="block w-10 h-10 rounded-full overflow-hidden shrink-0">
@@ -78,7 +78,7 @@ const Header = () => {
           <div
             className={`${
               isMenuOpen ? 'flex' : 'hidden'
-            } lg:hidden absolute top-20 left-0 right-0 bg-white border-t border-gray-100`}
+            } lg:hidden absolute top-20 left-0 right-0 bg-white bg-dots border-t border-gray-100`}
           >
             <div className="flex flex-col w-full font-vietnam">
               {navLinks.map(link => {
